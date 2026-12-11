@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoMira | Luxury Automotive Showroom & Bespoke Detailing Atelier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            obsidian: '#08080A',
+            charcoal: '#111115',
+            surface: '#18181E',
+            gold: {
+              300: '#F0D78C',
+              400: '#E2C066',
+              500: '#D4AF37',
+              600: '#B08D26',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #08080A;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272730;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F0D78C 0%, #D4AF37 50%, #A88420 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #F5E1A4 0%, #D4AF37 60%, #B58E22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-panel {
+      background: rgba(17, 17, 21, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.85), 0 0 25px -5px rgba(212, 175, 55, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Crest -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-serif font-bold text-2xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+          B
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-white block leading-none">BOMIRA</span>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold-400 block mt-0.5">Motors &amp; Atelier</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#showroom" class="hover:text-gold-400 transition-colors">Showroom</a>
+        <a href="#services" class="hover:text-gold-400 transition-colors">After-Sales Studio</a>
+        <button onclick="openConfigurator(null)" class="hover:text-gold-400 transition-colors">Configurator</button>
+      </nav>
+
+      <!-- Right Controls: DB Status, Package Bag, User Auth -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Connection Status Pill (Yellow in Preview Mode, Green when Connected) -->
+        <button onclick="openDbInspector('customers')" id="dbStatusBadge" title="Connection Status"
+          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-medium text-amber-300 hover:border-amber-400 transition-colors">
+          <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="dbStatusText">Preview Mode</span>
+        </button>
+
+        <!-- Active Package / Bag Button -->
+        <button onclick="openConfigurator(selectedCarId)"
+          class="relative px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 hover:border-gold-500/50 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition-all">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span class="hidden md:inline">Atelier Build</span>
+          <span id="bagCountBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-gold-500 text-obsidian">0</span>
+        </button>
+
+        <!-- User Auth Button -->
+        <div id="authHeaderSlot">
+          <button onclick="openAuthModal('register')"
+            class="px-4 py-2.5 rounded-xl gold-gradient text-obsidian font-semibold text-xs sm:text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+            Sign In / Register
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Showcase -->
+  <section id="top" class="relative overflow-hidden border-b border-white/10">
+    <!-- Ambient Background Glow -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-gold-500/10 blur-[140px]"></div>
+      <div class="absolute bottom-0 right-1/5 w-[440px] h-[440px] rounded-full bg-amber-600/10 blur-[130px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-gold-500/30 text-gold-300 text-xs font-medium tracking-wide uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            Flagship Automotive Concierge &amp; Surface Atelier
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.06] text-white">
+            Curated Hypercars.<br />
+            <span class="gold-text italic">Bespoke Protection.</span>
+          </h1>
+
+          <p class="text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            An exclusive automotive gallery featuring <strong class="text-gold-300 font-medium">24 hand-selected vehicles</strong>—from the all-electric <span class="text-white">Voyah Free</span> to <span class="text-white">BMW M, Mercedes-AMG, Porsche,</span> and <span class="text-white">Ferrari</span>—paired with our bespoke after-sales protection and styling studio.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#showroom"
+              class="px-7 py-3.5 rounded-xl gold-gradient text-obsidian font-semibold text-sm sm:text-base shadow-xl shadow-gold-500/20 hover:brightness-110 transition-all">
+              Explore Showroom
+            </a>
+            <a href="#services"
+              class="px-7 py-3.5 rounded-xl bg-surface border border-white/15 hover:border-gold-500/60 text-white font-medium text-sm sm:text-base transition-all">
+              After-Sales Studio
+            </a>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-white">24</div>
+              <div class="text-xs text-zinc-400 uppercase tracking-wider mt-0.5">Luxury Vehicles</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">14</div>
+              <div class="text-xs text-zinc-400 uppercase tracking-wider mt-0.5">Atelier Services</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-white">Bespoke</div>
+              <div class="text-xs text-zinc-400 uppercase tracking-wider mt-0.5">Private Concierge</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Featured Flagship Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-charcoal border border-white/10 overflow-hidden shadow-2xl relative group">
+            <div class="relative h-64 sm:h-72 overflow-hidden bg-zinc-900">
+              <img
+                src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=85"
+                alt="Ferrari SF90 Stradale at BoMira Showroom"
+                onerror="handleImageError(this, 'Ferrari SF90 XX Stradale', 'BoMira Flagship Gallery')"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold-500/40 text-gold-300 text-xs font-medium">
+                Signature Collection
+              </span>
+            </div>
+            <div class="p-6 sm:p-7 space-y-4">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-widest text-gold-400 font-medium">Voyah Free to Ferrari</p>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1">Bespoke Purchase &amp; Protection</h2>
+                </div>
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Create your private client profile to reserve any of our 24 vehicles and bundle Stealth Matte PPF, Ceramic Coating, or Window Tinting prior to delivery.
+              </p>
+              <div class="pt-2 flex items-center justify-between gap-3">
+                <button onclick="openAuthModal('register')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-obsidian text-white font-semibold text-sm transition-all">
+                  Create Client Profile →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24-CAR SHOWROOM SECTION -->
+  <section id="showroom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">BoMira Private Inventory</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">The 24-Vehicle Showroom</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Beginning with the all-electric Voyah Free and ascending through BMW M, Mercedes-AMG, Porsche, and Maranello's finest Ferraris.
+        </p>
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative">
+          <input id="carSearchInput" type="text" placeholder="Search model, brand, engine..."
+            oninput="renderCars()"
+            class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500" />
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </div>
+        <select id="carSortSelect" onchange="renderCars()"
+          class="px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High (USD)</option>
+          <option value="price-desc">Price: High to Low (USD)</option>
+          <option value="hp-desc">Horsepower: Highest First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Brand Filter Tabs -->
+    <div id="brandFilterBar" class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Vehicles Grid -->
+    <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically via JS (24 cars) -->
+    </div>
+  </section>
+
+  <!-- AFTER-SALES SERVICES STUDIO (14 SERVICES) -->
+  <section id="services" class="border-t border-white/10 bg-charcoal/50 py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Bespoke Aesthetics &amp; Protection</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">BoMira After-Sales Atelier</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed">
+          Enhance and protect your acquisition—or your current daily driver—with our 14 specialized treatments across Exterior Detailing, Paint &amp; Matte Surface Protection, Visual Styling, and Interior Aesthetics.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="serviceCategoryTabs" class="flex flex-wrap items-center gap-2.5 mb-10">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Services Grid -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS (14 services) -->
+      </div>
+
+      <!-- Bottom Callout Banner to Finalize Package -->
+      <div class="mt-12 rounded-3xl p-6 sm:p-8 glass-panel border border-gold-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Ready to Reserve Your Vehicle &amp; Atelier Package?</h3>
+          <p class="text-sm text-zinc-400 mt-1">
+            Combine any vehicle from our showroom with Stealth Matte PPF, Window Tinting, Ceramic Coating, and bespoke styling.
+          </p>
+        </div>
+        <button onclick="openConfigurator(selectedCarId)"
+          class="shrink-0 px-7 py-3.5 rounded-xl gold-gradient text-obsidian font-semibold text-sm sm:text-base shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+          Open Configurator (<span id="bannerServiceCount">0</span> Selected)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg gold-gradient flex items-center justify-center text-obsidian font-serif font-bold text-xl">B</div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-wider text-white">BOMIRA</span>
+          <p class="text-xs text-zinc-500">Luxury Automotive Retail &amp; Bespoke Protection Studio</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+        <button onclick="openDbInspector('customers')" class="hover:text-gold-400 transition-colors">Client Records</button>
+        <button onclick="openDbInspector('orders')" class="hover:text-gold-400 transition-colors">Reservations</button>
+        <button onclick="openAuthModal('register')" class="hover:text-gold-400 transition-colors">Register</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CLIENT SIGN IN / REGISTER (CREATES UNIQUE ID IN MONGODB)     -->
+  <!-- ===================================================================== -->
+  <div id="authModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-charcoal border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('authModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white">
+        ✕
+      </button>
+
+      <div class="mb-6">
+        <span class="text-[11px] uppercase tracking-[0.25em] text-gold-400 font-semibold">BoMira Private Client Portal</span>
+        <h3 id="authModalTitle" class="font-serif text-3xl font-semibold text-white mt-1">Register Client Profile</h3>
+        <p class="text-xs text-zinc-400 mt-1">
+          Create your private BoMira membership profile to reserve vehicles and schedule bespoke atelier services.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-obsidian border border-white/10 mb-6">
+        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian transition-all">
+          New Client Sign Up
+        </button>
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+          Existing Client Sign In
+        </button>
+      </div>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Full Name *</label>
+          <input id="regName" type="text" required placeholder="e.g., Amirbek Karimov"
+            class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Email Address *</label>
+          <input id="regEmail" type="email" required placeholder="amirbek@example.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Phone Number *</label>
+            <input id="regPhone" type="tel" required placeholder="+998 90 123 45 67"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">City / Tier</label>
+            <input id="regCity" type="text" value="Tashkent" placeholder="Tashkent"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Password *</label>
+          <input id="regPassword" type="password" required minlength="4" placeholder="Create a secure password"
+            class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-semibold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all mt-2">
+          Create Account
+        </button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Email Address *</label>
+          <input id="loginEmail" type="email" required placeholder="Enter your registered email"
+            class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Password *</label>
+          <input id="loginPassword" type="password" required placeholder="Enter your password"
+            class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-semibold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all mt-2">
+          Sign In to BoMira Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: BESPOKE VEHICLE CONFIGURATOR & RESERVATION BUILDER           -->
+  <!-- ===================================================================== -->
+  <div id="configuratorModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="bg-charcoal border border-white/15 rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-obsidian/60">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold">BoMira Reservation &amp; After-Sales Studio</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Configure Vehicle &amp; Bespoke Services</h3>
+        </div>
+        <button onclick="closeModal('configuratorModal')" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Column: Vehicle Choice & Factory Options -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">1. Select Vehicle (or After-Sales Service Only)</label>
+            <select id="configCarSelect" onchange="onConfigCarChange(this.value)"
+              class="w-full px-4 py-3 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-gold-500">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Selected Vehicle Preview Card -->
+          <div id="configCarPreview" class="rounded-2xl bg-surface border border-white/10 overflow-hidden">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Factory Options (when a car is selected) -->
+          <div id="factoryOptionsBox" class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-zinc-300 mb-1.5">Exterior Paint / Factory Finish</label>
+              <select id="optExterior" onchange="updateConfiguratorTotals()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-zinc-300 mb-1.5">Interior Trim &amp; Leather</label>
+                <select id="optInterior" onchange="updateConfiguratorTotals()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-300 mb-1.5">Forged Wheel Specification</label>
+                <select id="optWheels" onchange="updateConfiguratorTotals()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Vehicle Note if Service-Only -->
+          <div id="serviceOnlyVehicleBox" class="hidden space-y-2">
+            <label class="block text-xs font-medium text-zinc-300">Your Current Vehicle Make &amp; Model *</label>
+            <input id="clientOwnedCarInput" type="text" placeholder="e.g., 2024 BMW X5 M / Voyah Free"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <!-- Right Column: 14 After-Sales Services Checklist & Total -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs uppercase tracking-wider text-gold-400 font-semibold">2. Add After-Sales Services</label>
+              <button type="button" onclick="clearSelectedServices()" class="text-xs text-zinc-400 hover:text-gold-400">Clear All</button>
+            </div>
+            <div id="configServicesChecklist" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Financial Summary & Submit -->
+          <div class="rounded-2xl bg-obsidian border border-gold-500/30 p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-zinc-400">
+              <span>Client Account:</span>
+              <span id="configClientLabel" class="font-medium text-white">Not Signed In (Sign in required)</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-zinc-300">
+              <span>Vehicle &amp; Factory Options:</span>
+              <span id="summaryVehiclePrice" class="font-medium text-white">$0</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-zinc-300">
+              <span>After-Sales Atelier Services (<span id="summaryServiceCount">0</span>):</span>
+              <span id="summaryServicesPrice" class="font-medium text-gold-400">$0</span>
+            </div>
+            <div class="border-t border-white/10 pt-3 flex items-center justify-between">
+              <span class="text-sm font-semibold text-white">Total Reservation (USD):</span>
+              <span id="summaryGrandTotal" class="font-serif text-3xl font-bold gold-text">$0</span>
+            </div>
+
+            <button onclick="submitReservation()"
+              class="w-full py-3.5 rounded-xl gold-gradient text-obsidian font-bold text-sm shadow-xl shadow-gold-500/20 hover:brightness-110 transition-all mt-2">
+              Confirm Reservation
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CLIENT & RESERVATION RECORDS INSPECTOR                       -->
+  <!-- ===================================================================== -->
+  <div id="dbInspectorModal" class="fixed inset-0 z-[75] hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="bg-charcoal border border-white/15 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-obsidian/70">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold">BoMira Showroom Registry</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Client &amp; Reservation Records</h3>
+        </div>
+        <button onclick="closeModal('dbInspectorModal')" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Collection Tabs -->
+      <div class="px-6 py-3 bg-surface/70 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchDbTab('customers')" id="dbTab_customers" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian">
+            Customers (<span id="count_customers">0</span>)
+          </button>
+          <button onclick="switchDbTab('orders')" id="dbTab_orders" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 hover:text-white">
+            Orders (<span id="count_orders">0</span>)
+          </button>
+          <button onclick="switchDbTab('cars')" id="dbTab_cars" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 hover:text-white">
+            Vehicles (24)
+          </button>
+          <button onclick="switchDbTab('services')" id="dbTab_services" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 hover:text-white">
+            Services (14)
+          </button>
+        </div>
+        <button onclick="syncWithBackend()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-gold-300 font-medium">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <!-- JSON / Document Viewer -->
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="dbInspectorBanner" class="p-3.5 rounded-xl bg-obsidian border border-white/10 text-xs text-zinc-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>Database: <code class="text-gold-400">bomira_db</code></span>
+          <span id="dbModeNotice" class="text-amber-400">Preview Mode</span>
+        </div>
+        <pre id="dbJsonOutput" class="p-4 rounded-2xl bg-obsidian border border-white/10 text-xs text-emerald-300 font-mono overflow-x-auto leading-relaxed max-h-[52vh]"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & LOGIC (24 CARS, 14 SERVICES, MONGODB API CLIENT)   -->
+  <!-- ===================================================================== -->
+  <script>
+    const CANDIDATE_APIS = window.location.port === '5000'
+      ? [`${window.location.origin}/api`, 'http://localhost:5000/api', 'http://127.0.0.1:5000/api']
+      : ['http://localhost:5000/api', 'http://127.0.0.1:5000/api'];
+    let activeApiBase = CANDIDATE_APIS[0];
+    let isBackendOnline = false;
+
+    // -----------------------------------------------------------------------
+    // 1. COMPLETE 24-CAR LUXURY INVENTORY (STARTING WITH VOYAH FREE -> FERRARI)
+    // -----------------------------------------------------------------------
+    const CARS_DATA = [
+      {
+        car_id: 'CAR-01',
+        brand: 'Voyah',
+        model: 'Voyah Free Apollo Tech Edition',
+        year: 2025,
+        category: 'Electric Luxury SUV',
+        powertrain: 'Dual-Motor AWD Electric',
+        horsepower: 490,
+        zeroToSixty: '4.4s',
+        price: 46900,
+        image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1000&q=85',
+        description: 'Flagship intelligent electric SUV featuring air suspension, triple-screen panoramic cockpit, and 490 HP dual-motor AWD.',
+        options: {
+          exterior: ['Emerald Forest Metallic ($0)', 'Polar Obsidian Black ($1,200)', 'Arctic Pearl White ($950)'],
+          interior: ['Ivory & Navy Vegan Nappa ($0)', 'Saddle Amber Leather ($1,800)'],
+          wheels: ['20" Aero Turbine Alloy ($0)', '21" Forged Matte Graphite ($2,400)']
+        }
+      },
+      {
+        car_id: 'CAR-02',
+        brand: 'Voyah',
+        model: 'Voyah Dreamer Flagship',
+        year: 2025,
+        category: 'Executive Luxury MPV',
+        powertrain: 'PHEV / Dual-Motor AWD',
+        horsepower: 571,
+        zeroToSixty: '5.8s',
+        price: 58500,
+        image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85',
+        description: 'First-class executive lounge on wheels with zero-gravity massage captain chairs, Dynaudio sound, and whisper-quiet cabin.',
+        options: {
+          exterior: ['Midnight Violet Pearl ($0)', 'Obsidian Black ($1,100)', 'Champagne Silver ($1,400)'],
+          interior: ['Camel & Cream Executive Hide ($0)', 'Deep Espresso Quilted Leather ($2,200)'],
+          wheels: ['20" Multi-Spoke Chrome ($0)', '20" Blackout Edition Wheels ($1,900)']
+        }
+      },
+      {
+        car_id: 'CAR-03',
+        brand: 'BMW',
+        model: 'BMW M3 Competition xDrive',
+        year: 2025,
+        category: 'High-Performance Sedan',
+        powertrain: '3.0L M TwinPower Turbo I6',
+        horsepower: 523,
+        zeroToSixty: '3.4s',
+        price: 86400,
+        image: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1000&q=85',
+        description: 'Precision-engineered M xDrive sports saloon delivering razor-sharp chassis dynamics and everyday usability.',
+        options: {
+          exterior: ['Isle of Man Green ($0)', 'Frozen Portimao Blue Matte ($3,600)', 'Black Sapphire Metallic ($650)'],
+          interior: ['Kyalami Orange Merino Leather ($0)', 'Carbon Bucket Seats ($4,500)'],
+          wheels: ['19"/20" M Double-Spoke Black ($0)', 'M Performance Forged Gold ($3,800)']
+        }
+      },
+      {
+        car_id: 'CAR-04',
+        brand: 'BMW',
+        model: 'BMW M4 CSL',
+        year: 2025,
+        category: 'Track-Bred Coupe',
+        powertrain: '3.0L Twin-Turbo Inline-6',
+        horsepower: 543,
+        zeroToSixty: '3.6s',
+        price: 139900,
+        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85',
+        description: 'Lightweight Competition Sport Lightweight coupe with carbon-fiber hood, titanium exhaust, and yellow laser icon headlights.',
+        options: {
+          exterior: ['Frozen Brooklyn Grey ($0)', 'Alpine White Motorsport ($0)', 'Black Sapphire ($650)'],
+          interior: ['M Carbon Full Bucket Alcantara ($0)'],
+          wheels: ['19"/20" Forged Matte Black ($0)', 'Carbon Ceramic Brake Pack ($8,500)']
+        }
+      },
+      {
+        car_id: 'CAR-05',
+        brand: 'BMW',
+        model: 'BMW M5 Touring',
+        year: 2025,
+        category: 'V8 Hybrid Performance Wagon',
+        powertrain: '4.4L V8 M Hybrid',
+        horsepower: 717,
+        zeroToSixty: '3.5s',
+        price: 124500,
+        image: 'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=1000&q=85',
+        description: '717 horsepower twin-turbo V8 plug-in hybrid touring estate blending supercar acceleration with grand touring versatility.',
+        options: {
+          exterior: ['Marina Bay Blue ($0)', 'Frozen Deep Grey ($3,600)', 'Carbon Black Metallic ($650)'],
+          interior: ['Silverstone / Black Merino ($0)', 'Taupe Grey Full Leather ($2,800)'],
+          wheels: ['20"/21" M Dual-Spoke Bi-Color ($0)', '21" M Star-Spoke Jet Black ($1,900)']
+        }
+      },
+      {
+        car_id: 'CAR-06',
+        brand: 'BMW',
+        model: 'BMW X5 M Competition',
+        year: 2025,
+        category: 'Luxury Performance SUV',
+        powertrain: '4.4L M TwinPower Turbo V8',
+        horsepower: 617,
+        zeroToSixty: '3.7s',
+        price: 127200,
+        image: 'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=1000&q=85',
+        description: 'Commanding V8 Sports Activity Vehicle equipped with M Sport exhaust, Bowers & Wilkins Diamond surround audio, and carbon trim.',
+        options: {
+          exterior: ['Dravit Grey Metallic ($1,950)', 'Tanzanite Blue II ($1,950)', 'Black Sapphire ($0)'],
+          interior: ['Taruma Brown Full Merino ($0)', 'Sakhir Orange / Black Merino ($1,500)'],
+          wheels: ['21"/22" M Star-Spoke Black ($0)', '22" Forged Bi-Color ($1,800)']
+        }
+      },
+      {
+        car_id: 'CAR-07',
+        brand: 'BMW',
+        model: 'BMW i7 M70 xDrive',
+        year: 2025,
+        category: 'Flagship Electric Limousine',
+        powertrain: 'Dual-Motor M Electric',
+        horsepower: 650,
+        zeroToSixty: '3.5s',
+        price: 168500,
+        image: 'https://images.unsplash.com/photo-1632245889029-e406faaa34cd?auto=format&fit=crop&w=1000&q=85',
+        description: 'Pinnacle electric luxury flagship featuring 31-inch 8K rear Theater Screen, Swarovski crystal headlights, and Executive Lounge seating.',
+        options: {
+          exterior: ['Two-Tone Obsidian / Oxide Silver ($12,000)', 'Black Sapphire ($0)', 'Frozen Tanzanite Blue ($5,000)'],
+          interior: ['Cashmere Wool / Merino Smoke White ($0)', 'Amarone Full Merino ($3,400)'],
+          wheels: ['21" M Aerodynamic Jet Black ($0)', '21" BMW Individual Multi-Spoke ($1,600)']
+        }
+      },
+      {
+        car_id: 'CAR-08',
+        brand: 'BMW',
+        model: 'BMW XM Label Red',
+        year: 2025,
+        category: 'Bespoke Flagship SUV',
+        powertrain: '4.4L V8 M Hybrid',
+        horsepower: 738,
+        zeroToSixty: '3.6s',
+        price: 185000,
+        image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=85',
+        description: 'The most powerful BMW M vehicle ever built, accented in Toronto Red metallic trim with sculptural illuminated Alcantara headliner.',
+        options: {
+          exterior: ['Frozen Carbon Black + Red Accent ($0)', 'Cape York Green ($0)'],
+          interior: ['Fiona Red / Black Exclusive Merino ($0)'],
+          wheels: ['23" M Light Alloy Star-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-09',
+        brand: 'Mercedes-Benz',
+        model: 'Mercedes-AMG C 63 S E Performance',
+        year: 2025,
+        category: 'Hybrid Performance Sedan',
+        powertrain: '2.0L Turbo + F1 Electric Drive',
+        horsepower: 671,
+        zeroToSixty: '3.3s',
+        price: 88900,
+        image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=85',
+        description: 'Formula 1 derived P3 hybrid architecture delivering instant electric torque vectoring and rear-axle steering.',
+        options: {
+          exterior: ['MANUFAKTUR Graphite Grey Magno ($3,250)', 'Obsidian Black ($0)', 'Polar White ($0)'],
+          interior: ['AMG Nappa Black / Red Stitching ($0)', 'AMG Performance Bucket Seats ($2,500)'],
+          wheels: ['20" AMG Forged Cross-Spoke Matte Black ($2,200)', '19" AMG Twin 5-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-10',
+        brand: 'Mercedes-Benz',
+        model: 'Mercedes-AMG E 53 Hybrid',
+        year: 2025,
+        category: 'Executive Performance Saloon',
+        powertrain: '3.0L Inline-6 Turbo + Electric',
+        horsepower: 604,
+        zeroToSixty: '3.7s',
+        price: 94200,
+        image: 'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1000&q=85',
+        description: 'Sophisticated executive sedan featuring MBUX Superscreen, illuminated grille surround, and adaptive AMG Ride Control+.',
+        options: {
+          exterior: ['MANUFAKTUR Moonlight White ($1,750)', 'Nautical Blue Metallic ($0)', 'Obsidian Black ($0)'],
+          interior: ['Tonka Brown / Black Nappa ($0)', 'Neva Grey / Black Nappa ($1,200)'],
+          wheels: ['21" AMG Forged Cross-Spoke ($2,950)', '20" AMG Multi-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-11',
+        brand: 'Mercedes-Benz',
+        model: 'Mercedes-Maybach S 580',
+        year: 2025,
+        category: 'Ultra-Luxury Chauffeur Limousine',
+        powertrain: '4.0L V8 Biturbo Mild-Hybrid',
+        horsepower: 496,
+        zeroToSixty: '4.7s',
+        price: 203500,
+        image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=85',
+        description: 'Extended-wheelbase sanctuary featuring calf-massage executive seats, silver champagne flutes, and active road-noise compensation.',
+        options: {
+          exterior: ['Obsidian Black / Kalahari Gold Two-Tone ($14,500)', 'Emerald Green Metallic ($0)'],
+          interior: ['MANUFAKTUR Crystal White / Silver Grey ($4,800)', 'Sienna Brown Exclusive Nappa ($0)'],
+          wheels: ['21" Maybach Champagne Flute Forged ($3,900)', '20" Maybach Multi-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-12',
+        brand: 'Mercedes-Benz',
+        model: 'Mercedes-AMG GT 63 Coupé',
+        year: 2025,
+        category: 'Grand Touring Flagship Coupe',
+        powertrain: 'Handcrafted 4.0L V8 Biturbo',
+        horsepower: 577,
+        zeroToSixty: '3.1s',
+        price: 179000,
+        image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1000&q=85',
+        description: 'Hand-assembled Affalterbach V8 powerhouse with active aerodynamics, AMG Performance 4MATIC+ AWD, and 2+2 seating.',
+        options: {
+          exterior: ['MANUFAKTUR Patagonia Red ($1,750)', 'Selenite Grey Magno ($3,250)', 'Obsidian Black ($0)'],
+          interior: ['Red Pepper / Black Nappa ($0)', 'Macchiato Beige / Magma Grey ($1,900)'],
+          wheels: ['21" AMG Forged Split 5-Spoke ($2,700)', '20" AMG Twin 5-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-13',
+        brand: 'Mercedes-Benz',
+        model: 'Mercedes-AMG G 63 Magno',
+        year: 2025,
+        category: 'Iconic Luxury Off-Roader',
+        powertrain: 'Handcrafted 4.0L V8 Biturbo',
+        horsepower: 577,
+        zeroToSixty: '4.2s',
+        price: 192400,
+        image: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1000&q=85',
+        description: 'Unmistakable Geländewagen silhouette with side-exit AMG exhaust, three locking differentials, and MANUFAKTUR diamond leather.',
+        options: {
+          exterior: ['MANUFAKTUR Night Black Magno ($6,500)', 'Arabian Grey ($4,200)', 'Obsidian Black ($0)'],
+          interior: ['Bengal Red / Black Diamond Quilted ($4,400)', 'Tartufo Brown Nappa ($2,900)'],
+          wheels: ['22" AMG Forged Cross-Spoke Matte Black ($4,650)', '20" AMG 10-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-14',
+        brand: 'Mercedes-Benz',
+        model: 'Mercedes-AMG SL 63 Roadster',
+        year: 2025,
+        category: 'Open-Top Luxury Roadster',
+        powertrain: 'Handcrafted 4.0L V8 Biturbo',
+        horsepower: 577,
+        zeroToSixty: '3.5s',
+        price: 187000,
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85',
+        description: 'Iconic 2+2 soft-top roadster featuring AIRSCARF neck-level heating, active roll stabilization, and Burmester 3D audio.',
+        options: {
+          exterior: ['Hyper Blue Metallic ($0)', 'MANUFAKTUR Monza Grey Magno ($3,250)', 'Sun Yellow ($1,750)'],
+          interior: ['Sienna Brown / Black Nappa ($0)', 'Crystal White / Black Nappa ($2,100)'],
+          wheels: ['21" AMG Forged Cross-Spoke Silver ($2,400)', '20" AMG Twin 5-Spoke ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-15',
+        brand: 'Porsche',
+        model: 'Porsche Taycan Turbo GT',
+        year: 2025,
+        category: 'Electric Hyper-Sedan',
+        powertrain: 'Dual-Motor 800V Electric',
+        horsepower: 1019,
+        zeroToSixty: '2.1s',
+        price: 231900,
+        image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1000&q=85',
+        description: 'Record-shattering electric GT delivering over 1,000 horsepower with Attack Mode and Porsche Active Ride suspension.',
+        options: {
+          exterior: ['Pale Blue Metallic ($0)', 'Shade Green Metallic ($0)', 'Paint to Sample ($13,150)'],
+          interior: ['Race-Tex Black / GT Silver ($0)', 'Olea Club Leather Basalt Black ($2,450)'],
+          wheels: ['21" Taycan Turbo GT Forged Lightweight ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-16',
+        brand: 'Porsche',
+        model: 'Porsche Cayenne Turbo GT',
+        year: 2025,
+        category: 'Super SUV Coupe',
+        powertrain: '4.0L Twin-Turbo V8',
+        horsepower: 650,
+        zeroToSixty: '3.1s',
+        price: 204800,
+        image: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85',
+        description: 'Nürburgring-honed coupe SUV equipped as standard with titanium center exhaust, ceramic composite brakes, and carbon roof.',
+        options: {
+          exterior: ['Arctic Grey ($0)', 'Carmine Red ($3,150)', 'Chromite Black Metallic ($0)'],
+          interior: ['Alcantara / Neodyme Gold Accents ($0)', 'Black Leather / Houndstooth ($1,800)'],
+          wheels: ['22" GT Design Wheels in Satin Neodyme ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-17',
+        brand: 'Porsche',
+        model: 'Porsche 911 Carrera GTS T-Hybrid',
+        year: 2025,
+        category: 'Iconic Sports Car',
+        powertrain: '3.6L T-Hybrid Flat-6',
+        horsepower: 532,
+        zeroToSixty: '2.9s',
+        price: 166800,
+        image: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1000&q=85',
+        description: 'Next-generation 992.2 911 featuring an electrically assisted turbo flat-six, active front cooling flaps, and rear-axle steering.',
+        options: {
+          exterior: ['Lugano Blue ($3,270)', 'Slate Grey Neo ($3,270)', 'GT Silver Metallic ($840)'],
+          interior: ['GTS Interior Package Carmine Red ($4,530)', 'Black Leather / Race-Tex ($0)'],
+          wheels: ['20"/21" Carrera GTS Center-Lock Anthracite ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-18',
+        brand: 'Porsche',
+        model: 'Porsche 911 GT3 RS',
+        year: 2025,
+        category: 'Motorsport Flagship',
+        powertrain: '4.0L Naturally Aspirated Flat-6',
+        horsepower: 518,
+        zeroToSixty: '3.0s',
+        price: 244500,
+        image: 'https://images.unsplash.com/photo-1611821064430-0d40291d0f0b?auto=format&fit=crop&w=1000&q=85',
+        description: '9,000-RPM naturally aspirated flat-six icon with Formula 1 style DRS rear wing, Weissach carbon package, and magnesium wheels.',
+        options: {
+          exterior: ['White + Pyro Red Weissach Accent ($0)', 'Racing Yellow ($4,220)', 'Black ($0)'],
+          interior: ['Weissach Package Black / Guards Red ($19,500)', 'Black Leather / Race-Tex ($0)'],
+          wheels: ['20"/21" Forged Magnesium Pyro Red ($15,640)', 'Forged Aluminum Satin Black ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-19',
+        brand: 'Audi',
+        model: 'Audi RS e-tron GT Performance',
+        year: 2025,
+        category: 'Electric Gran Turismo',
+        powertrain: 'Dual-Motor Quattro Electric',
+        horsepower: 912,
+        zeroToSixty: '2.4s',
+        price: 148000,
+        image: 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1000&q=85',
+        description: 'Sculpted four-door electric gran turismo with matte carbon camouflage roof, active hydraulic suspension, and Bang & Olufsen 3D.',
+        options: {
+          exterior: ['Bedford Green Metallic ($1,075)', 'Mythos Black ($0)', 'Daytona Grey Pearl ($595)'],
+          interior: ['Fine Nappa Leather / Dinamica Honeycomb ($0)', 'Arras Red Design Package ($3,500)'],
+          wheels: ['21" 6-Twin-Spoke Forged Matte Black ($2,500)', '20" Aero Bi-Color ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-20',
+        brand: 'Range Rover',
+        model: 'Range Rover SV Autobiography',
+        year: 2025,
+        category: 'Bespoke British Luxury SUV',
+        powertrain: '4.4L Twin-Turbo V8',
+        horsepower: 606,
+        zeroToSixty: '4.3s',
+        price: 174500,
+        image: 'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1000&q=85',
+        description: 'Modernist British luxury perfected by Special Vehicle Operations with ceramic interior controls and SV Signature Suite.',
+        options: {
+          exterior: ['Charente Grey ($0)', 'Ligurian Black Satin ($7,450)', 'Carpathian Grey ($1,850)'],
+          interior: ['Perlino / Liberty Blue Semi-Aniline ($0)', 'Caraway / Ebony Near-Aniline ($2,200)'],
+          wheels: ['23" Forged Diamond Turned Dark Grey ($3,200)', '22" Gloss Dark Grey ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-21',
+        brand: 'Lamborghini',
+        model: 'Lamborghini Urus SE',
+        year: 2025,
+        category: 'Hybrid Super SUV',
+        powertrain: '4.0L Twin-Turbo V8 + Electric',
+        horsepower: 789,
+        zeroToSixty: '3.4s',
+        price: 258000,
+        image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1000&q=85',
+        description: '789-HP plug-in hybrid Super SUV combining unmistakable Sant’Agata razor styling with electric torque vectoring.',
+        options: {
+          exterior: ['Arancio Egon ($6,800)', 'Nero Helene ($0)', 'Verde Mantis ($12,400)'],
+          interior: ['Nero Ade / Arancio Leonis Sportivo ($4,900)', 'Terra Asia Vintage Leather ($3,800)'],
+          wheels: ['23" Galanthus Shiny Black ($5,400)', '22" Nath Titanium ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-22',
+        brand: 'Ferrari',
+        model: 'Ferrari Roma Spider',
+        year: 2025,
+        category: 'V8 Convertible Grand Tourer',
+        powertrain: '3.9L Twin-Turbo V8',
+        horsepower: 612,
+        zeroToSixty: '3.3s',
+        price: 279500,
+        image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1000&q=85',
+        description: 'La Nuova Dolce Vita open-top elegance with bespoke woven soft top, 8-speed dual-clutch gearbox, and carbon-fiber passenger display.',
+        options: {
+          exterior: ['Celeste Trevi ($12,400)', 'Grigio Titanio ($0)', 'Rosso Corsa ($0)'],
+          interior: ['Cuoio Heritage Full Leather ($0)', 'Crema / Nero Daytona Style ($6,900)'],
+          wheels: ['20" Forged Diamond-Polished ($6,200)', '20" Painted Grigio ($0)']
+        }
+      },
+      {
+        car_id: 'CAR-23',
+        brand: 'Ferrari',
+        model: 'Ferrari 296 GTB Assetto Fiorano',
+        year: 2025,
+        category: 'V6 Plug-In Hybrid Berlinetta',
+        powertrain: '3.0L 120° V6 + Axial Electric',
+        horsepower: 819,
+        zeroToSixty: '2.8s',
+        price: 342000,
+        image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1000&q=85',
+        description: 'Mid-rear-engine 819-CV berlinetta nicknamed the Piccolo V12, equipped with Multimatic track dampers and Lexan rear screen.',
+        options: {
+          exterior: ['Rosso Imola + Argento Livery ($18,500)', 'Giallo Modena ($0)', 'Nero Daytona ($0)'],
+          interior: ['Nero Alcantara / Giallo Piping ($4,800)', 'Charcoal Carbon Racing Seats ($9,200)'],
+          wheels: ['20" Carbon Fiber Wheels ($24,500)', '20" Forged Matte Grigio Corsa ($6,100)']
+        }
+      },
+      {
+        car_id: 'CAR-24',
+        brand: 'Ferrari',
+        model: 'Ferrari SF90 XX Stradale',
+        year: 2025,
+        category: '1,016 HP Hypercar Flagship',
+        powertrain: '4.0L Twin-Turbo V8 + Tri-Motor Hybrid',
+        horsepower: 1016,
+        zeroToSixty: '2.3s',
+        price: 845000,
+        image: 'https://images.unsplash.com/photo-1514867644123-6385d58d3cd4?auto=format&fit=crop&w=1000&q=85',
+        description: 'The first road-legal XX creation from Maranello—1,016 horsepower, fixed carbon rear wing, and S-duct aero producing 530 kg of downforce.',
+        options: {
+          exterior: ['Rosso Le Mans + Bianco Livery ($29,000)', 'Bianco Artico Matte ($19,500)', 'Nero ($0)'],
+          interior: ['Nero Alcantara / Rosso Corsa Carbon ($0)', 'Blu Sterling / White Stitch ($8,500)'],
+          wheels: ['20" Exposed Carbon Fiber XX ($28,000)', '20" Forged Diamond ($0)']
+        }
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. COMPLETE 14 AFTER-SALES SERVICES (4 EXACT CATEGORIES)
+    // -----------------------------------------------------------------------
+    const SERVICES_DATA = [
+      // Category 1: Exterior Detailing & Restoration
+      {
+        service_id: 'SRV-01',
+        category: 'Exterior Detailing & Restoration',
+        name: 'Paint Correction (Polishing)',
+        description: 'Multi-stage rotary and dual-action machine polishing that removes swirl marks, light scratches, and oxidation to restore a liquid mirror-like shine.',
+        duration: '1–2 Days',
+        price: 850
+      },
+      {
+        service_id: 'SRV-02',
+        category: 'Exterior Detailing & Restoration',
+        name: 'Headlight Restoration',
+        description: 'Precision wet-sanding, optical compounding, and UV-blocking clear sealant applied to yellowed or foggy headlight lenses to restore crystal-clear brilliance.',
+        duration: '3 Hours',
+        price: 220
+      },
+      {
+        service_id: 'SRV-03',
+        category: 'Exterior Detailing & Restoration',
+        name: 'Engine Bay Detailing',
+        description: 'Safe low-moisture steam degreasing and anti-static satin dressing of under-hood carbon, hoses, and covers so the engine compartment looks showroom-clean.',
+        duration: '4 Hours',
+        price: 290
+      },
+      {
+        service_id: 'SRV-04',
+        category: 'Exterior Detailing & Restoration',
+        name: 'Alloy Wheel Refurbishment',
+        description: 'CNC diamond-cut or powder-coated restoration repairing curb rash, scratches, and scuffs on forged or cast rims to factory-new perfection.',
+        duration: '1 Day',
+        price: 640
+      },
+      {
+        service_id: 'SRV-05',
+        category: 'Exterior Detailing & Restoration',
+        name: 'Paintless Dent Repair (PDR)',
+        description: 'Specialized micro-tooling massages out minor door dings, creases, and hail damage from behind the body panel while preserving 100% original factory paint.',
+        duration: '4 Hours',
+        price: 380
+      },
+
+      // Category 2: Paint & Surface Protection
+      {
+        service_id: 'SRV-06',
+        category: 'Paint & Surface Protection',
+        name: 'Ceramic Coating (9H Nano-Polymer)',
+        description: 'Multi-layer liquid SiO2 polymer bond over the clear coat creating deep gloss while repelling water, road grime, bird droppings, and UV rays for 5+ years.',
+        duration: '2 Days',
+        price: 1450
+      },
+      {
+        service_id: 'SRV-07',
+        category: 'Paint & Surface Protection',
+        name: 'Paint Protection Film (PPF) — Gloss or Stealth Matte',
+        description: 'Full-body self-healing aliphatic urethane film defending against rock chips and scratches—available in invisible high-gloss or Satin Stealth Matte transformation.',
+        duration: '3–4 Days',
+        price: 4200
+      },
+
+      // Category 3: Visual Customization & Styling
+      {
+        service_id: 'SRV-08',
+        category: 'Visual Customization & Styling',
+        name: 'Vinyl Wrapping (Satin, Matte & Color-Shift)',
+        description: 'Bespoke cast-vinyl wrap in satin metallic, ultra-matte, or color-shifting finishes to transform your car’s exterior identity without altering factory paint.',
+        duration: '3 Days',
+        price: 3400
+      },
+      {
+        service_id: 'SRV-09',
+        category: 'Visual Customization & Styling',
+        name: 'Window Tinting (Nano-Ceramic IR)',
+        description: 'Optical-grade nano-ceramic film darkening windows for a sleeker profile, enhanced cabin privacy, and up to 99% UV and infrared solar heat rejection.',
+        duration: '3 Hours',
+        price: 450
+      },
+      {
+        service_id: 'SRV-10',
+        category: 'Visual Customization & Styling',
+        name: 'Chrome Delete (Shadowline Blackout)',
+        description: 'Wraps bright factory window moldings, grilles, and badges in gloss or satin obsidian vinyl for a stealth, modern sport aesthetic.',
+        duration: '5 Hours',
+        price: 550
+      },
+      {
+        service_id: 'SRV-11',
+        category: 'Visual Customization & Styling',
+        name: 'Caliper Painting (High-Temp Bespoke)',
+        description: 'High-temperature ceramic caliper refinishing in Giallo Modena, Rosso Corsa, Acid Green, or Champagne Gold with factory-grade stenciling.',
+        duration: '1 Day',
+        price: 780
+      },
+      {
+        service_id: 'SRV-12',
+        category: 'Visual Customization & Styling',
+        name: 'Custom Lighting Upgrades',
+        description: 'Installation of 64-color fiber-optic ambient cabin lighting, Rolls-Royce style starlight headliner modules, or smoked stealth taillights.',
+        duration: '1 Day',
+        price: 1150
+      },
+
+      // Category 4: Interior Aesthetics
+      {
+        service_id: 'SRV-13',
+        category: 'Interior Aesthetics',
+        name: 'Interior Deep Detailing',
+        description: 'Dry-vapor steam extraction of carpets, pH-neutral aniline leather conditioning, and matte UV restoration of interior trim to look and smell brand new.',
+        duration: '6 Hours',
+        price: 490
+      },
+      {
+        service_id: 'SRV-14',
+        category: 'Interior Aesthetics',
+        name: 'Custom Upholstery & Trim',
+        description: 'Hand-stitched Italian Nappa leather or genuine Alcantara seat re-trimming with contrast quilting and dry carbon-fiber or open-pore wood dash accents.',
+        duration: '4–5 Days',
+        price: 3900
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. STATE MANAGEMENT (LOCAL STORAGE + REAL MONGODB SYNC)
+    // -----------------------------------------------------------------------
+    let activeBrandFilter = 'All';
+    let activeServiceCat = 'All';
+    let selectedCarId = 'CAR-01'; // Default to Voyah Free
+    let selectedServiceIds = new Set(['SRV-07', 'SRV-09']); // Pre-suggest Stealth Matte PPF + Window Tinting
+    let currentUser = JSON.parse(localStorage.getItem('bomira_current_user') || 'null');
+    let localCustomers = JSON.parse(localStorage.getItem('bomira_customers') || '[]');
+    let localOrders = JSON.parse(localStorage.getItem('bomira_orders') || '[]');
+    let activeDbTab = 'customers';
+
+    // -----------------------------------------------------------------------
+    // 4. IMAGE FALLBACK HANDLER (LUXURY BESPOKE SVG IF IMAGE FAILS)
+    // -----------------------------------------------------------------------
+    function handleImageError(imgEl, title, subtitle) {
+      imgEl.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#141419"/>
+              <stop offset="100%" stop-color="#08080A"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#F0D78C"/>
+              <stop offset="100%" stop-color="#D4AF37"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#bg)"/>
+          <circle cx="400" cy="240" r="190" fill="#D4AF37" opacity="0.06"/>
+          <path d="M130 310 Q220 220 380 215 Q530 210 660 275 L690 310 L110 310 Z" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.75"/>
+          <circle cx="240" cy="315" r="38" fill="#0E0E12" stroke="#D4AF37" stroke-width="3"/>
+          <circle cx="570" cy="315" r="38" fill="#0E0E12" stroke="#D4AF37" stroke-width="3"/>
+          <text x="400" y="95" fill="#D4AF37" font-family="Georgia, serif" font-size="18" letter-spacing="6" text-anchor="middle">BOMIRA ATELIER</text>
+          <text x="400" y="405" fill="#FFFFFF" font-family="Georgia, serif" font-size="28" font-weight="bold" text-anchor="middle">${title}</text>
+          <text x="400" y="438" fill="#A1A1AA" font-family="sans-serif" font-size="15" text-anchor="middle">${subtitle}</text>
+        </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. TOAST NOTIFICATIONS (NO ALERT() EVER USED)
+    // -----------------------------------------------------------------------
+    function showToast(title, message, type = 'gold') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderClass = type === 'error' ? 'border-rose-500/50' : 'border-gold-500/50';
+      const dotClass = type === 'error' ? 'bg-rose-400' : 'bg-gold-400';
+      toast.className = `pointer-events-auto p-4 rounded-2xl bg-charcoal/95 backdrop-blur-xl border ${borderClass} shadow-2xl transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full ${dotClass} mt-1.5 shrink-0"></span>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-white">${title}</p>
+            <p class="text-xs text-zinc-300 mt-0.5 leading-relaxed">${message}</p>
+          </div>
+        </div>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4500);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. RENDER BRAND FILTERS & 24 LUXURY VEHICLES
+    // -----------------------------------------------------------------------
+    function renderBrandFilters() {
+      const brands = ['All', 'Voyah', 'BMW', 'Mercedes-Benz', 'Porsche', 'Ferrari', 'Audi', 'Range Rover', 'Lamborghini'];
+      const bar = document.getElementById('brandFilterBar');
+      bar.innerHTML = brands.map(brand => {
+        const count = brand === 'All' ? CARS_DATA.length : CARS_DATA.filter(c => c.brand === brand).length;
+        const active = activeBrandFilter === brand;
+        return `
+          <button onclick="setBrandFilter('${brand}')"
+            class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
+              active
+                ? 'gold-gradient text-obsidian border-transparent shadow-lg shadow-gold-500/20'
+                : 'bg-surface border-white/10 text-zinc-300 hover:border-gold-500/40 hover:text-white'
+            }">
+            ${brand} (${count})
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setBrandFilter(brand) {
+      activeBrandFilter = brand;
+      renderBrandFilters();
+      renderCars();
+    }
+
+    function renderCars() {
+      const query = document.getElementById('carSearchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('carSortSelect').value;
+
+      let filtered = CARS_DATA.filter(car => {
+        const matchesBrand = activeBrandFilter === 'All' || car.brand === activeBrandFilter;
+        const matchesQuery =
+          !query ||
+          car.model.toLowerCase().includes(query) ||
+          car.brand.toLowerCase().includes(query) ||
+          car.category.toLowerCase().includes(query) ||
+          car.powertrain.toLowerCase().includes(query);
+        return matchesBrand && matchesQuery;
+      });
+
+      if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      if (sortBy === 'hp-desc') filtered.sort((a, b) => b.horsepower - a.horsepower);
+
+      const grid = document.getElementById('carsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 rounded-3xl bg-surface/50 border border-white/10">
+            <p class="font-serif text-2xl text-white">No vehicles match your search.</p>
+            <button onclick="document.getElementById('carSearchInput').value=''; setBrandFilter('All');"
+              class="mt-4 px-5 py-2 rounded-xl bg-gold-500 text-obsidian text-xs font-semibold">Reset Filters</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(car => `
+        <article class="rounded-3xl bg-charcoal border border-white/10 overflow-hidden flex flex-col justify-between card-hover group">
+          <div>
+            <!-- Vehicle Photo -->
+            <div class="relative h-56 overflow-hidden bg-zinc-900">
+              <img
+                src="${car.image}"
+                alt="${car.model}"
+                loading="lazy"
+                onerror="handleImageError(this, '${car.model.replace(/'/g, "\\'")}', '${car.category}')"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-black/30"></div>
+              <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-gold-300">
+                  ${car.brand}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian/75 backdrop-blur-md text-[11px] text-zinc-300">
+                  ${car.year}
+                </span>
+              </div>
+              <span class="absolute bottom-3 left-3.5 text-[11px] font-medium uppercase tracking-wider text-zinc-300">
+                ${car.category}
+              </span>
+            </div>
+
+            <!-- Vehicle Info -->
+            <div class="p-6 space-y-4">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-white group-hover:text-gold-300 transition-colors leading-snug">
+                  ${car.model}
+                </h3>
+                <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${car.description}
+                </p>
+              </div>
+
+              <!-- Spec Strip -->
+              <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-obsidian/80 border border-white/5 text-center">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Output</span>
+                  <span class="text-xs font-semibold text-white">${car.horsepower} HP</span>
+                </div>
+                <div class="border-x border-white/10">
+                  <span class="block text-[10px] uppercase tracking-wider text-zinc-500">0–60 mph</span>
+                  <span class="text-xs font-semibold text-gold-400">${car.zeroToSixty}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Options</span>
+                  <span class="text-xs font-semibold text-white">${car.options.exterior.length + car.options.interior.length} Trims</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price & Reserve CTA -->
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-4 border-t border-white/5 mt-auto">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Showroom Price</span>
+              <span class="font-serif text-2xl font-bold text-white">$${car.price.toLocaleString()}</span>
+            </div>
+            <button onclick="openConfigurator('${car.car_id}')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-obsidian text-white font-semibold text-xs transition-all">
+              Configure &amp; Reserve
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. RENDER 14 AFTER-SALES SERVICES (4 CATEGORIES)
+    // -----------------------------------------------------------------------
+    function renderServiceCategories() {
+      const categories = [
+        'All',
+        'Exterior Detailing & Restoration',
+        'Paint & Surface Protection',
+        'Visual Customization & Styling',
+        'Interior Aesthetics'
+      ];
+      const bar = document.getElementById('serviceCategoryTabs');
+      bar.innerHTML = categories.map(cat => {
+        const count = cat === 'All' ? SERVICES_DATA.length : SERVICES_DATA.filter(s => s.category === cat).length;
+        const active = activeServiceCat === cat;
+        return `
+          <button onclick="setServiceCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+              active
+                ? 'gold-gradient text-obsidian border-transparent shadow-lg shadow-gold-500/20'
+                : 'bg-surface border-white/10 text-zinc-300 hover:border-gold-500/40 hover:text-white'
+            }">
+            ${cat} (${count})
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setServiceCategory(cat) {
+      activeServiceCat = cat;
+      renderServiceCategories();
+      renderServices();
+    }
+
+    function toggleServiceSelection(serviceId) {
+      if (selectedServiceIds.has(serviceId)) {
+        selectedServiceIds.delete(serviceId);
+      } else {
+        selectedServiceIds.add(serviceId);
+      }
+      updatePackageBadges();
+      renderServices();
+      if (!document.getElementById('configuratorModal').classList.contains('hidden')) {
+        renderConfiguratorChecklist();
+        updateConfiguratorTotals();
+      }
+    }
+
+    function clearSelectedServices() {
+      selectedServiceIds.clear();
+      updatePackageBadges();
+      renderServices();
+      renderConfiguratorChecklist();
+      updateConfiguratorTotals();
+    }
+
+    function updatePackageBadges() {
+      const count = selectedServiceIds.size;
+      document.getElementById('bagCountBadge').textContent = count;
+      document.getElementById('bannerServiceCount').textContent = count;
+    }
+
+    function renderServices() {
+      const filtered = SERVICES_DATA.filter(s => activeServiceCat === 'All' || s.category === activeServiceCat);
+      const grid = document.getElementById('servicesGrid');
+
+      grid.innerHTML = filtered.map(srv => {
+        const isSelected = selectedServiceIds.has(srv.service_id);
+        return `
+          <div class="rounded-3xl p-6 bg-obsidian border ${isSelected ? 'border-gold-500 shadow-lg shadow-gold-500/10' : 'border-white/10'} flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-medium text-gold-400 bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">
+                  ${srv.category}
+                </span>
+                <span class="text-xs text-zinc-500">${srv.duration}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-white">${srv.name}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${srv.description}</p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Atelier Rate</span>
+                <span class="font-serif text-2xl font-bold text-white">$${srv.price.toLocaleString()}</span>
+              </div>
+              <button onclick="toggleServiceSelection('${srv.service_id}')"
+                class="px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                  isSelected
+                    ? 'bg-gold-500 text-obsidian shadow-md'
+                    : 'bg-surface border border-white/15 text-white hover:border-gold-500/60'
+                }">
+                ${isSelected ? '✓ Added to Build' : '+ Add Service'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. CONFIGURATOR MODAL & ORDER SUBMISSION (WRITES TO MONGODB ORDERS)
+    // -----------------------------------------------------------------------
+    function parseOptionPrice(optString) {
+      if (!optString) return 0;
+      const match = optString.match(/\(\$([0-9,]+)\)/);
+      return match ? parseInt(match[1].replace(/,/g, ''), 10) : 0;
+    }
+
+    function openConfigurator(carId) {
+      if (carId !== undefined) {
+        selectedCarId = carId;
+      }
+      const selectEl = document.getElementById('configCarSelect');
+      selectEl.innerHTML =
+        `<option value="SERVICE_ONLY">After-Sales Service Only (Bring Your Own Vehicle)</option>` +
+        CARS_DATA.map(c => `<option value="${c.car_id}">${c.brand} — ${c.model} ($${c.price.toLocaleString()})</option>`).join('');
+
+      selectEl.value = selectedCarId || 'SERVICE_ONLY';
+      onConfigCarChange(selectEl.value);
+      renderConfiguratorChecklist();
+      updateConfiguratorTotals();
+
+      document.getElementById('configClientLabel').textContent = currentUser
+        ? `${currentUser.full_name} (${currentUser.customer_id})`
+        : 'Guest (Sign In / Register required to save)';
+
+      openModal('configuratorModal');
+    }
+
+    function onConfigCarChange(val) {
+      selectedCarId = val === 'SERVICE_ONLY' ? null : val;
+      const previewBox = document.getElementById('configCarPreview');
+      const factoryBox = document.getElementById('factoryOptionsBox');
+      const serviceOnlyBox = document.getElementById('serviceOnlyVehicleBox');
+
+      if (!selectedCarId) {
+        previewBox.innerHTML = `
+          <div class="p-4 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 font-serif text-xl font-bold">B</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Bespoke After-Sales Studio Appointment</p>
+              <p class="text-xs text-zinc-400">Select your desired detailing, matte PPF, tinting, or styling treatments on the right.</p>
+            </div>
+          </div>`;
+        factoryBox.classList.add('hidden');
+        serviceOnlyBox.classList.remove('hidden');
+      } else {
+        const car = CARS_DATA.find(c => c.car_id === selectedCarId);
+        factoryBox.classList.remove('hidden');
+        serviceOnlyBox.classList.add('hidden');
+
+        previewBox.innerHTML = `
+          <div class="flex items-center gap-4 p-3.5">
+            <img src="${car.image}" alt="${car.model}"
+              onerror="handleImageError(this, '${car.model.replace(/'/g, "\\'")}', '${car.brand}')"
+              class="w-24 h-20 rounded-xl object-cover shrink-0" />
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-gold-400 font-semibold">${car.brand} • ${car.year}</span>
+              <h4 class="font-serif text-xl font-semibold text-white">${car.model}</h4>
+              <p class="text-xs text-zinc-400">Base Price: $${car.price.toLocaleString()} • ${car.horsepower} HP</p>
+            </div>
+          </div>`;
+
+        document.getElementById('optExterior').innerHTML = car.options.exterior.map(o => `<option value="${o}">${o}</option>`).join('');
+        document.getElementById('optInterior').innerHTML = car.options.interior.map(o => `<option value="${o}">${o}</option>`).join('');
+        document.getElementById('optWheels').innerHTML = car.options.wheels.map(o => `<option value="${o}">${o}</option>`).join('');
+      }
+      updateConfiguratorTotals();
+    }
+
+    function renderConfiguratorChecklist() {
+      const box = document.getElementById('configServicesChecklist');
+      box.innerHTML = SERVICES_DATA.map(srv => {
+        const checked = selectedServiceIds.has(srv.service_id);
+        return `
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface border ${checked ? 'border-gold-500/60' : 'border-white/10'} cursor-pointer hover:border-gold-500/40 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleServiceSelection('${srv.service_id}')"
+                class="w-4 h-4 accent-[#D4AF37] rounded cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-white truncate">${srv.name}</p>
+                <p class="text-[11px] text-zinc-400 truncate">${srv.category}</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-gold-400 shrink-0">+$${srv.price.toLocaleString()}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function updateConfiguratorTotals() {
+      let vehicleTotal = 0;
+      if (selectedCarId) {
+        const car = CARS_DATA.find(c => c.car_id === selectedCarId);
+        vehicleTotal += car.price;
+        vehicleTotal += parseOptionPrice(document.getElementById('optExterior').value);
+        vehicleTotal += parseOptionPrice(document.getElementById('optInterior').value);
+        vehicleTotal += parseOptionPrice(document.getElementById('optWheels').value);
+      }
+
+      let servicesTotal = 0;
+      selectedServiceIds.forEach(id => {
+        const srv = SERVICES_DATA.find(s => s.service_id === id);
+        if (srv) servicesTotal += srv.price;
+      });
+
+      document.getElementById('summaryVehiclePrice').textContent = `$${vehicleTotal.toLocaleString()}`;
+      document.getElementById('summaryServiceCount').textContent = selectedServiceIds.size;
+      document.getElementById('summaryServicesPrice').textContent = `$${servicesTotal.toLocaleString()}`;
+      document.getElementById('summaryGrandTotal').textContent = `$${(vehicleTotal + servicesTotal).toLocaleString()}`;
+    }
+
+    async function submitReservation() {
+      if (!currentUser) {
+        showToast('Sign In Required', 'Please create or sign in to your BoMira client profile first so your unique customer_id links to this reservation.');
+        closeModal('configuratorModal');
+        openAuthModal('register');
+        return;
+      }
+
+      if (!selectedCarId && selectedServiceIds.size === 0) {
+        showToast('Empty Selection', 'Please select either a vehicle or at least one after-sales service.', 'error');
+        return;
+      }
+
+      const car = selectedCarId ? CARS_DATA.find(c => c.car_id === selectedCarId) : null;
+      const chosenServices = Array.from(selectedServiceIds).map(id => SERVICES_DATA.find(s => s.service_id === id));
+
+      let vehicleTotal = 0;
+      let selectedOptions = null;
+      if (car) {
+        const ext = document.getElementById('optExterior').value;
+        const intr = document.getElementById('optInterior').value;
+        const whl = document.getElementById('optWheels').value;
+        vehicleTotal = car.price + parseOptionPrice(ext) + parseOptionPrice(intr) + parseOptionPrice(whl);
+        selectedOptions = { exterior: ext, interior: intr, wheels: whl };
+      }
+
+      const servicesTotal = chosenServices.reduce((sum, s) => sum + s.price, 0);
+      const orderPayload = {
+        order_id: 'ORD-' + Date.now().toString(36).toUpperCase(),
+        customer_id: currentUser.customer_id,
+        customer_name: currentUser.full_name,
+        customer_email: currentUser.email,
+        order_type: car ? 'Vehicle Purchase + Atelier Services' : 'After-Sales Service Package',
+        vehicle: car
+          ? { car_id: car.car_id, brand: car.brand, model: car.model, base_price_usd: car.price, options: selectedOptions }
+          : { client_vehicle: document.getElementById('clientOwnedCarInput').value.trim() || 'Client Existing Vehicle' },
+        after_sales_services: chosenServices.map(s => ({
+          service_id: s.service_id,
+          name: s.name,
+          category: s.category,
+          price_usd: s.price
+        })),
+        total_usd: vehicleTotal + servicesTotal,
+        status: 'Confirmed — Scheduled in Atelier',
+        created_at: new Date().toISOString()
+      };
+
+      // Save locally first
+      localOrders.unshift(orderPayload);
+      localStorage.setItem('bomira_orders', JSON.stringify(localOrders));
+
+      // Attempt live write to MongoDB via Node.js server.js backend
+      try {
+        const res = await fetch(`${activeApiBase}/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderPayload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast('Reservation Error', data.error || 'Could not save order to database.', 'error');
+          return;
+        }
+        await syncWithBackend();
+        showToast('Reservation Confirmed', `Order ${data.order.order_id} ($${orderPayload.total_usd.toLocaleString()}) saved to database.`);
+      } catch (err) {
+        if (isBackendOnline) {
+          showToast('Connection Interrupted', 'Could not reach server.js to save your reservation.', 'error');
+          return;
+        }
+        localOrders.unshift(orderPayload);
+        localStorage.setItem('bomira_orders', JSON.stringify(localOrders));
+        showToast('Reservation Confirmed', `Order ${orderPayload.order_id} ($${orderPayload.total_usd.toLocaleString()}) saved in Preview Mode.`);
+      }
+
+      closeModal('configuratorModal');
+      updateDbCounts();
+      openDbInspector('orders');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. AUTHENTICATION (WRITES NEW USER WITH UNIQUE ID TO MONGODB CUSTOMERS)
+    // -----------------------------------------------------------------------
+    function openAuthModal(tab = 'register') {
+      switchAuthTab(tab);
+      openModal('authModal');
+    }
+
+    function switchAuthTab(tab) {
+      const regForm = document.getElementById('registerForm');
+      const logForm = document.getElementById('loginForm');
+      const tabReg = document.getElementById('tabRegisterBtn');
+      const tabLog = document.getElementById('tabLoginBtn');
+      const title = document.getElementById('authModalTitle');
+
+      if (tab === 'register') {
+        regForm.classList.remove('hidden');
+        logForm.classList.add('hidden');
+        tabReg.className = 'py-2 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian transition-all';
+        tabLog.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+        title.textContent = 'Register Client Profile';
+      } else {
+        regForm.classList.add('hidden');
+        logForm.classList.remove('hidden');
+        tabLog.className = 'py-2 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian transition-all';
+        tabReg.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+        title.textContent = 'Client Sign In';
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const full_name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('regPhone').value.trim();
+      const city = document.getElementById('regCity').value.trim() || 'Tashkent';
+      const password = document.getElementById('regPassword').value;
+
+      const uniqueId = 'CUST-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+      const newCustomer = {
+        customer_id: uniqueId,
+        full_name,
+        email,
+        phone,
+        city,
+        password,
+        membership_tier: 'BoMira Privé Member',
+        registered_at: new Date().toISOString()
+      };
+
+      // Try sending directly to backend
+      try {
+        const res = await fetch(`${activeApiBase}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newCustomer)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast('Registration Notice', data.error || 'Email already registered.', 'error');
+          return;
+        }
+        currentUser = data.customer;
+        await syncWithBackend();
+        showToast('Welcome to BoMira', `${currentUser.full_name} (${currentUser.customer_id}) saved to database.`);
+      } catch (err) {
+        // Only fall back to localStorage when running offline in Preview Mode
+        if (isBackendOnline) {
+          showToast('Database Sync Error', 'Server connection failed while saving user. Check your terminal.', 'error');
+          return;
+        }
+        if (localCustomers.some(c => c.email === email)) {
+          showToast('Account Exists', 'This email is already registered. Please sign in.', 'error');
+          switchAuthTab('login');
+          return;
+        }
+        localCustomers.unshift(newCustomer);
+        localStorage.setItem('bomira_customers', JSON.stringify(localCustomers));
+        currentUser = newCustomer;
+        showToast('Client Profile Created', `Welcome ${full_name}! Unique ID ${uniqueId} generated.`);
+      }
+
+      localStorage.setItem('bomira_current_user', JSON.stringify(currentUser));
+      renderAuthHeader();
+      updateDbCounts();
+      closeModal('authModal');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch(`${activeApiBase}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast('Sign In Failed', data.error || 'Invalid credentials.', 'error');
+          return;
+        }
+        currentUser = data.customer;
+        showToast('Welcome Back to BoMira', `Signed in as ${currentUser.full_name} (${currentUser.customer_id}).`);
+      } catch (err) {
+        if (isBackendOnline) {
+          showToast('Sign In Error', 'Could not reach server.js.', 'error');
+          return;
+        }
+        const found = localCustomers.find(c => c.email === email && c.password === password);
+        if (!found) {
+          showToast('Sign In Failed', 'No matching client found. Please register a new account first.', 'error');
+          return;
+        }
+        currentUser = found;
+        showToast('Welcome Back to BoMira', `Signed in as ${currentUser.full_name} (${currentUser.customer_id}).`);
+      }
+
+      localStorage.setItem('bomira_current_user', JSON.stringify(currentUser));
+      renderAuthHeader();
+      closeModal('authModal');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('bomira_current_user');
+      renderAuthHeader();
+      showToast('Signed Out', 'You have securely signed out of your BoMira client profile.');
+    }
+
+    function renderAuthHeader() {
+      const slot = document.getElementById('authHeaderSlot');
+      if (!currentUser) {
+        slot.innerHTML = `
+          <button onclick="openAuthModal('register')"
+            class="px-4 py-2.5 rounded-xl gold-gradient text-obsidian font-semibold text-xs sm:text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+            Sign In / Register
+          </button>`;
+      } else {
+        slot.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button onclick="openDbInspector('customers')"
+              class="px-3 py-2 rounded-xl bg-surface border border-gold-500/40 text-left hover:border-gold-400 transition-all">
+              <span class="block text-xs font-semibold text-white leading-none">${currentUser.full_name}</span>
+              <span class="block text-[10px] font-mono text-gold-400 mt-0.5">${currentUser.customer_id}</span>
+            </button>
+            <button onclick="logoutUser()" title="Sign Out"
+              class="p-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 border border-white/10 text-xs transition-all">
+              Exit
+            </button>
+          </div>`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. LIVE MONGODB INSPECTOR & BACKEND HEALTH CHECK
+    // -----------------------------------------------------------------------
+    async function syncWithBackend() {
+      const badge = document.getElementById('dbStatusBadge');
+      const dot = document.getElementById('dbStatusDot');
+      const text = document.getElementById('dbStatusText');
+      const notice = document.getElementById('dbModeNotice');
+
+      let connectedData = null;
+      for (const candidate of CANDIDATE_APIS) {
+        try {
+          const res = await fetch(`${candidate}/db/overview`);
+          if (res.ok) {
+            connectedData = await res.json();
+            activeApiBase = candidate;
+            break;
+          }
+        } catch (e) {
+          // Try next candidate URL
+        }
+      }
+
+      if (connectedData) {
+        isBackendOnline = true;
+        localCustomers = connectedData.customers || [];
+        localOrders = connectedData.orders || [];
+
+        badge.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-xs font-medium text-emerald-300 hover:border-emerald-400 transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        text.textContent = 'Connected';
+        if (notice) {
+          notice.className = 'text-emerald-400 font-medium';
+          notice.textContent = '● Connected to MongoDB';
+        }
+      } else {
+        isBackendOnline = false;
+        badge.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-medium text-amber-300 hover:border-amber-400 transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.textContent = 'Preview Mode';
+        if (notice) {
+          notice.className = 'text-amber-400';
+          notice.textContent = 'Preview Mode';
+        }
+      }
+      updateDbCounts();
+      if (!document.getElementById('dbInspectorModal').classList.contains('hidden')) {
+        renderDbInspectorJson();
+      }
+    }
+
+    function updateDbCounts() {
+      document.getElementById('count_customers').textContent = localCustomers.length;
+      document.getElementById('count_orders').textContent = localOrders.length;
+    }
+
+    function openDbInspector(tab = 'customers') {
+      activeDbTab = tab;
+      openModal('dbInspectorModal');
+      switchDbTab(tab);
+      syncWithBackend();
+    }
+
+    function switchDbTab(tab) {
+      activeDbTab = tab;
+      ['customers', 'orders', 'cars', 'services'].forEach(t => {
+        const btn = document.getElementById(`dbTab_${t}`);
+        btn.className =
+          t === tab
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 hover:text-white';
+      });
+      renderDbInspectorJson();
+    }
+
+    function renderDbInspectorJson() {
+      const out = document.getElementById('dbJsonOutput');
+      let payload = [];
+      if (activeDbTab === 'customers') payload = localCustomers;
+      if (activeDbTab === 'orders') payload = localOrders;
+      if (activeDbTab === 'cars') payload = CARS_DATA;
+      if (activeDbTab === 'services') payload = SERVICES_DATA;
+      out.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBrandFilters();
+      renderCars();
+      renderServiceCategories();
+      renderServices();
+      updatePackageBadges();
+      renderAuthHeader();
+      syncWithBackend();
+    });
+  </script>
+</body>
+</html>
